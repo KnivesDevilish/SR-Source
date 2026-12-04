@@ -1,0 +1,29 @@
+# The Netplay lobby's avatars (ModernGekko's tools/lobby_avatars.hpp): plates
+# the lobby draws itself, with no pictures, so nothing here comes from the
+# games. One per line:
+#   <id> <top colour> <bottom colour> <label> <name>
+# id: lowercase letters, digits and -; colours #RRGGBB; label: 1 to 3
+# letters or digits, big on the plate; name: the rest of the line.
+# A player's choice is kept in config.ini ([Netplay] avatar=<id>).
+
+sr-source  #d4f31a #2a3a06 SR  SR-Source
+sonic      #2f6bff #0b1f6b SO  Sonic
+tails      #ffb020 #8a4b00 TA  Tails
+knuckles   #ff3b30 #6e0b0b KN  Knuckles
+amy        #ff6fb5 #7a1d4e AM  Amy
+shadow     #4a4a52 #9c1018 SH  Shadow
+rouge      #f2eef7 #6d2a86 RO  Rouge
+cream      #ffc488 #a0521d CR  Cream
+eggman     #e8352e #3d1414 EG  Dr. Eggman
+jet        #2fd66b #0b4d24 JE  Jet
+wave       #b468ff #3b0f66 WA  Wave
+storm      #9aa0aa #2d3138 ST  Storm
+silver     #e3ecf2 #4c6b7d SI  Silver
+blaze      #d44be6 #4a0f5c BZ  Blaze
+nights     #7b4dff #22105e NI  NiGHTS
+aiai       #d98a3a #5b2f0a AI  AiAi
+ulala      #ff4fa3 #3a3a8a UL  Ulala
+amigo      #ffd23a #2e7d32 AG  Amigo
+billy      #ff8a1c #1f4fb5 BH  Billy Hatcher
+e-10000g   #5bd65f #1b3d1f E10 E-10000G
+e-10000r   #ff5a4a #4a1410 E10 E-10000R
