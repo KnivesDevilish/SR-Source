@@ -910,7 +910,7 @@ The source code is all here to read. If a project made this way isn't for you, t
 
 ## ❤️‍🔥 Credits & Acknowledgments
 
-**Created by** 奈依茲・悪魔的 (JP: Naizu Akumateki · EN: KnivesDevilish), with the SR-Source contributors and testers: research, development and testing. The launcher and Netplay lobby music are original tracks by KnivesDevilish, and the game selection screen's sounds were made for SR-Source.
+**Created by** 奈依茲・悪魔的 (JP: Naizu Akumateki · EN: KnivesDevilish), with the SR-Source contributors and testers: research, development and testing. The launcher's music, "SR: Source Launcher", is by SimplyChris; the Netplay lobby's track and the game selection screen's sounds were made for SR-Source.
 
 **Built on:**
 
