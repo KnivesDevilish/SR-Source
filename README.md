@@ -40,7 +40,7 @@
 
 **Sonic Riders** (Nintendo GameCube) and **Sonic Riders: Zero Gravity** (Nintendo Wii) on Linux and Windows, both played from one launcher, **Riders Terminal**, with your own copy of each game. SR-Source extracts your copy, sets it up and starts it, with no emulator to install or configure, and adds what the games never had: online play with a lobby and spectators, mods, an in-game menu, visual effects and every button to remap.
 
-Both games run on a modified fork of **ModernGekko**, a runtime derived from Dolphin, which provides graphics, audio, input and the GameCube and Wii hardware; the downloads run the games' code on its JIT64 dynamic recompiler. The fork also contains the SR-Source launcher and its Netplay lobby. **DolRecomp** turns the games' PowerPC code into native code ahead of time (static recompilation): that path already runs both games, but it is experimental and slower, and it moves forward slowly, as the project's long-term work (see [Performance Notes](#performance-notes)).
+Both games run on a modified fork of **ModernGekko**, a runtime derived from Dolphin, which provides graphics, audio, input and the GameCube and Wii hardware; the downloads run the games' code on its JIT64 dynamic recompiler. The fork also contains the SR-Source launcher and its Netplay lobby. **DolRecomp** turns the games' PowerPC code into native code ahead of time (static recompilation): that path already runs both games, but it is experimental and slower, and it is paused until after 1.0.0 (see [After 1.0.0: static recompilation](#after-100-static-recompilation)).
 
 So SR-Source is neither a mod of the games nor an emulator to set up yourself: it is a PC package made for these two games, built on Dolphin's technology, with its own launcher, online play and mod support.
 
@@ -54,29 +54,16 @@ Requires your own legally obtained copy of each game you want to play.
 
 ## Project Status
 
-**Current version: 0.4.0.** Next big goal: **1.0.0**.
+**Current version: 0.4.0.** What each version brought is in its [patch notes](docs/SR-Source%20Patch%20Notes.txt) and on the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page.
 
-- [x] DolRecomp code generation for the Wii executable.
-- [x] Integration of the generated game module with ModernGekko.
-- [x] PC execution through the ModernGekko runtime.
-- [x] Full game completion successfully tested using ModernGekko's JIT64 CPU core.
-- [x] 60 FPS observed during developer testing using JIT64.
-- [x] StaticRecomp execution path tested.
-- [x] SR-Source launcher with Netplay lobby, music, patch notes and update check (English, Spanish and Japanese).
-- [x] In-game menu with quick settings, the controls, screenshots and visual effects.
-- [x] First public release (0.1.0) for Linux, and for Windows as an experimental build.
-- [x] 0.1.1: fixes from the first reports (Windows window and icon, Direct3D, menu button).
-- [x] 0.1.2: Steam Deck controls, a gamepad that stands in for a missing one, and Netplay help (firewall, logs, same-house play).
-- [x] 0.1.3: a freely adjustable aspect ratio (experimental) and the launcher showing the controller or keyboard in use.
-- [x] 0.1.4: the in-game menu no longer keeps the game paused while a stick is held; the last 0.1 update before 0.2.0.
-- [x] 0.2.0: **Sonic Riders: Source.** Sonic Riders (GameCube) joins Zero Gravity in one launcher, Riders Terminal: a game selection screen with each game's intro, a loading screen from the launcher to the game, complete saves for both games, three visual effects (Remaster, Anime outline and CRT), 16:9 and 4:3 filling any screen, and a moving PLAY banner.
-- [x] 0.2.1: Netplay's first check of the game files shows its progress on the loading screen and goes on where it stopped, a loading can be stopped (Esc, B or closing the window), and a game no longer stays in the background when the launcher is closed from the Task Manager or crashes.
-- [x] 0.2.2: the launcher opens with SR-Source's icon instead of all at once, a new Netplay lobby with the banner's art, the Netplay host's router opens its port by itself (UPnP) and the lobby says whether friends can reach it, and Netplay errors say why, in a small window of the launcher.
-- [x] 0.2.3: mods, on the launcher's **Mods & expansions** page: files that replace or add the games' own (also inside Zero Gravity's `.cvm` archives), texture packs, data patches, and mods' own sounds and on-screen charge meters. And on Windows, user folders with accents or letters from other languages work.
-- [x] 0.2.5: mods' texture packs load before the game starts, so their textures show from the first frame; the loading screen no longer stays over other windows; and new players start with the lightest settings (the games' own internal resolution, no visual effect), so SR-Source runs well on any PC the first time. The first mod pack, [SR: ZGS Overdrive](https://knivesdevilish.github.io/SR-Source-Mods/), is on the new mods page.
-- [x] Recompiled code for Sonic Riders (GameCube), as Zero Gravity has. Most of its game code lives in `_Main.rel`, which StaticRecomp doesn't recompile yet: that part runs on the dynamic recompiler.
-- [x] 0.3.0: an arcade launcher with a title screen and new music, every button of the controller to remap, a new in-game menu, an FPS counter, animated 4:3 borders and a new Netplay lobby.
-- [x] 0.4.0: Netplay rooms of eight, with spectators and turns, avatars, chat stickers, lobby sounds and a race countdown; the loading screen and the lobby in fullscreen; and mods that draw their own HUD (flame and picture meters, bars such as an air gauge, edge tints) and a post-processing shader.
+What works today:
+
+- Sonic Riders (GameCube) and Sonic Riders: Zero Gravity (Wii) from one launcher, Riders Terminal, on Linux and Windows (the Windows build is experimental), with your own copy extracted in **Game Files**.
+- Zero Gravity played from start to finish at 60 FPS in developer testing.
+- Netplay for up to eight people: four race and the rest watch, with turns, avatars, chat and stickers.
+- Mods: files (also inside Zero Gravity's `.cvm` archives), texture packs, data patches, and the mods' own sounds and HUD.
+- An in-game menu, three visual effects, every button to remap, 16:9 and 4:3 with animated borders, and an FPS counter.
+- The launcher, its Netplay lobby and the patch notes in English, Spanish and Japanese.
 
 ### Road to 1.0.0
 
@@ -90,14 +77,15 @@ Requires your own legally obtained copy of each game you want to play.
 
 Until then, SR-Source keeps getting updates between the big steps: fixes from players' reports, Netplay and launcher improvements, and the mods that lead there (a character in another's place comes before new slots).
 
-### Long term
+### After 1.0.0: static recompilation
 
-Static recompilation and a runtime of SR-Source's own are slow, careful work. They may not change for a long time, and meanwhile the downloads keep running on JIT64:
+Static recompilation is paused until after 1.0.0. Until then, SR-Source plays both games on JIT64, which runs them well (the downloads only use JIT64). After 1.0.0 it may go on, slowly and carefully:
 
 - [ ] Improve and optimize StaticRecomp execution performance.
 - [ ] Independent runtime implementation.
 - [ ] Independent graphics and audio systems.
-- [ ] Broader hardware and operating system testing.
+
+Those who build SR-Source from source can still try it (see [StaticRecomp Mode](#staticrecomp-mode)).
 
 ### Performance Notes
 
@@ -107,7 +95,7 @@ The StaticRecomp CPU core (`MODERNGEKKO_STATICRECOMP=1`) has also been tested wi
 
 Sonic Riders (GameCube) plays the same way, and has been tested with JIT64 during development. It has a recompiled module too, built from source like Zero Gravity's (see [Generate the Recompiled Game Code](#3-generate-the-recompiled-game-code)). Most of its game code lives in `_Main.rel`, a module the game loads as it starts, which StaticRecomp doesn't recompile yet: with StaticRecomp, that part still runs on the dynamic recompiler.
 
-Improving the performance of the StaticRecomp execution path is an ongoing development goal.
+Improving the performance of the StaticRecomp execution path is paused until after 1.0.0.
 
 These results are specific to the tested hardware and configuration and should not be considered universal performance guarantees.
 
@@ -181,7 +169,7 @@ The project does not yet provide its own independent renderer, audio backend or 
 
 - **Now:** a comfortable way to play both games on PC, online with friends, with mods and with the controls you like, with updates that start from players' reports.
 - **1.0.0:** growing the games with mods: new character slots, stages and story campaigns, multiplayer on individual screens and a trick system (see [Road to 1.0.0](#road-to-100)).
-- **Long term:** making SR-Source progressively more independent from its current runtime: a faster static recompilation, its own graphics and audio, and replacing the runtime's Wii services one by one, with a clean, modular architecture that keeps the recompiled game code, the modding facilities and the platform apart.
+- **After 1.0.0:** making SR-Source progressively more independent from its current runtime: a faster static recompilation, its own graphics and audio, and replacing the runtime's Wii services one by one, with a clean, modular architecture that keeps the recompiled game code, the modding facilities and the platform apart.
 
 These are goals, not promises: each version's patch notes say what is actually in it.
 
@@ -1004,12 +992,11 @@ SR-Source is focused on Sonic Riders and Sonic Riders: Zero Gravity. The project
 
 ## 🤖 How SR-Source is made
 
-SR-Source is made by one person, KnivesDevilish, working with an AI model (Claude, by Anthropic). This is how, so everyone can decide knowing it:
+SR-Source is made by one person, KnivesDevilish, with an AI model (Claude, by Anthropic), and says so openly:
 
-- **What I do:** decide what SR-Source is and what goes into each version, design each feature and how it should feel (the launcher, Netplay, the mods, the drift for Zero Gravity), make the music and the artwork, play-test every change on my own PC before it goes in, bring the logs, memory snapshots and players' reports that each fix starts from, and publish the releases.
-- **What the AI does:** writes most of the code with me, step by step, in the ModernGekko fork and in SR-Source; helps read the games' memory and code to find where they keep things (a gear's turn, a replay's inputs); and writes the tests that check each change.
-- **How a change gets in:** in small steps. Each one is built, checked by automated tests, and played in the game; only then is it committed. Before a release, GitHub's machines build it for Linux and Windows and run the tests again.
-- **What comes from others:** the recompiler (DolRecomp), the runtime (ModernGekko, with Dolphin's code) and the libraries, made by the people in the credits below.
+- **What I do:** decide what SR-Source is and what goes into each version, design each feature and how it should feel, make the artwork, play-test every change on my own PC, and publish the releases.
+- **What the AI does:** writes most of the code with me, step by step, helps read the games' memory and code, and writes the tests that check each change.
+- **What comes from others:** the recompiler (DolRecomp), the runtime (ModernGekko, with Dolphin's code), the libraries and the launcher's music, by the people in the credits below.
 
 The source code is all here to read. If a project made this way isn't for you, that is a fair choice too.
 
@@ -1017,7 +1004,7 @@ The source code is all here to read. If a project made this way isn't for you, t
 
 ## ❤️‍🔥 Credits & Acknowledgments
 
-**Created by** 奈依茲・悪魔的 (JP: Naizu Akumateki · EN: KnivesDevilish), with the SR-Source contributors and testers: research, development and testing. The launcher's music, "SR: Source Launcher", is by SimplyChris; the Netplay lobby's track and the game selection screen's sounds were made for SR-Source.
+**Created by** KnivesDevilish, with the SR-Source contributors and testers: research, development and testing. The launcher's music, "SR: Source Launcher", is by SimplyChris; the Netplay lobby's track and the game selection screen's sounds were made for SR-Source.
 
 **Built on:**
 
