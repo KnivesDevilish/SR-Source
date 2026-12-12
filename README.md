@@ -54,7 +54,7 @@ Requires your own legally obtained copy of each game you want to play.
 
 ## Project Status
 
-**Current version: 0.4.0.** What each version brought is in its [patch notes](docs/SR-Source%20Patch%20Notes.txt) and on the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page.
+**Current version: 0.4.1.** What each version brought is in its [patch notes](docs/SR-Source%20Patch%20Notes.txt) and on the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page.
 
 What works today:
 
@@ -224,11 +224,11 @@ This is an observed test result, not a universal performance guarantee. Actual p
 
 Ready-to-play builds are on the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page. They contain the launcher and the runtime, never the games: you still need your own copy of each game as an ISO, WBFS or RVZ image (a GameCube `.gcm` dump is an ISO: rename it to `.iso`). See [Required Game Copy](#required-game-copy).
 
-**Linux** (`SR-Source-<version>-linux-x86_64.tar.gz`):
+**Linux** (`SR-Source-<version>-linux-x64.tar.gz`; up to 0.4.0 it was named `linux-x86_64`):
 
 ```bash
-tar -xzf SR-Source-0.2.0-linux-x86_64.tar.gz
-cd SR-Source-0.2.0-linux-x86_64
+tar -xzf SR-Source-0.4.1-linux-x64.tar.gz
+cd SR-Source-0.4.1-linux-x64
 ./SR-Source
 ```
 
@@ -238,7 +238,9 @@ It is built on Ubuntu 24.04, so it needs a distribution at least that recent (gl
 
 In both, keep the folder's files together (the launcher starts `moderngekko-run` beside it). The first time, open **Game Files**, choose your disc image and press **Extract Game**, once for each game you have; then press **LAUNCH** on the **PLAY** page and choose the game. Settings, saves, screenshots and logs go to the SR-Source user directory: `~/.local/share/sr-source` on Linux, `%LOCALAPPDATA%\sr-source` on Windows. Each package has a `.sha256` file to check the download.
 
-The downloads play with the JIT64 CPU core. StaticRecomp needs the recompiled game module, which is made from your own copy of the game's code and therefore isn't distributed: build SR-Source from source to try it with Zero Gravity (see [Building & Getting Started](#-building--getting-started)).
+The downloads play with the JIT64 CPU core. StaticRecomp needs the recompiled game module, which is made from your own copy of the game's code and therefore isn't distributed, and its work is paused until after 1.0.0: build SR-Source from source to try it with Zero Gravity (see [Choosing the CPU Core](#choosing-the-cpu-core)).
+
+Each download also has a `recomplauncher.json` beside the programs, so [RecompLauncher](https://recomplauncher.com) can download and start SR-Source. The games are still set up in SR-Source's own launcher (**Game Files**), the same as with a download from this page.
 
 ### Updating from SR-ZGS (0.1.x)
 
@@ -440,9 +442,14 @@ cpu_core=jit64
 - `jit64` (default): ModernGekko's JIT64 CPU core, the validated full-speed mode.
 - `staticrecomp`: runs the recompiled game module. Experimental. Without the module (as in the release downloads), the runner plays with JIT64 instead and says so in its log.
 
-The SR-Source launcher exposes the same option under **Settings → CPU core**.
+The SR-Source launcher always plays with JIT64: since 0.4.1 its Settings page no longer offers a CPU core, because StaticRecomp is paused until after 1.0.0, and a `cpu_core=staticrecomp` written by an older launcher doesn't count when the game is started from it. To try StaticRecomp through the launcher, start it with the environment variable set:
 
-When the `MODERNGEKKO_STATICRECOMP` environment variable is set, it takes priority over `config.ini`, both for the launcher and for `srzgs_run`. This makes it possible to test a mode without changing the saved setting, as in the commands above. If neither specifies a core, JIT64 is used.
+```bash
+cd build/chassis
+MODERNGEKKO_STATICRECOMP=1 ./SR-Source
+```
+
+When the `MODERNGEKKO_STATICRECOMP` environment variable is set, it takes priority over `config.ini`, both for the launcher and for `srzgs_run`. This makes it possible to test a mode without changing the saved setting, as in the commands above. If neither specifies a core, JIT64 is used; `config.ini`'s `cpu_core` only counts when the runner is started without the launcher (`srzgs_run` or `moderngekko-run`).
 
 At startup the runner reports the core it is using, for example `cpu core: JIT64 (from config.ini)`. It appears in the terminal, or in `Logs/ModernGekko.log` inside the user directory when the game is started from the launcher.
 
@@ -505,7 +512,7 @@ Build scripts, dependencies, and runtime behavior may change as the project evol
 The launcher, **Riders Terminal**, is the program players open to play SR-Source. It is part of the ModernGekko fork and is built as `build/chassis/SR-Source`. Its window is 1280x720, or as big as fits a smaller screen (larger on a screen with a display scale above 100%), and most pages show their panels in two columns so they fit without scrolling.
 
 - **PLAY:** shows whether each game is ready (**GAME READY** or **NOT INSTALLED**) and starts it, alone or through Netplay. **LAUNCH** opens the [game selection screen](#game-selection-screen). The banner at the top moves: the checkered flag waves, Sonic floats, the layers lean with the mouse, and the Sonic Riders and Zero Gravity logos take turns every 10 seconds (its layers and their `layout.txt` are in `docs/banner/`). Summary cards show the time played, the controller (with a drawing of an Xbox, PlayStation or Nintendo controller, any other gamepad, or the keyboard), the display settings and how many mods are on, and the **PATCH NOTES** panel shows what changed in this version.
-- **Settings:** CPU core, graphics backend (Vulkan or OpenGL; on Windows also Direct3D 11 and 12, and the launcher suggests another one if the chosen backend can't start), internal resolution, screenshot resolution, visual effect, game volume, aspect ratio (see [Aspect ratio](#aspect-ratio)), window size, fullscreen and the FPS counter. Changes are saved right away and apply the next time you press **PLAY**; the visual effect, the internal resolution and the game volume can also be changed while playing, in the [in-game menu](#in-game-menu). The first time, SR-Source starts with its lightest settings, so it runs well on any PC: the games' own internal resolution (640x528) and no visual effect. A higher internal resolution or an effect looks better and asks more of the graphics card; raise them while the game keeps 60 FPS, which the FPS counter shows.
+- **Settings:** graphics backend (Vulkan or OpenGL; on Windows also Direct3D 11 and 12, and the launcher suggests another one if the chosen backend can't start), internal resolution, screenshot resolution, visual effect, game volume, aspect ratio (see [Aspect ratio](#aspect-ratio)), window size, fullscreen and the FPS counter. Changes are saved right away and apply the next time you press **PLAY**; the visual effect, the internal resolution and the game volume can also be changed while playing, in the [in-game menu](#in-game-menu). The first time, SR-Source starts with its lightest settings, so it runs well on any PC: the games' own internal resolution (640x528) and no visual effect. A higher internal resolution or an effect looks better and asks more of the graphics card; raise them while the game keeps 60 FPS, which the FPS counter shows.
 - **Start in fullscreen** (Settings → Display): the game fills the screen, and so do the loading screen before it and the Netplay lobby, which then has a **Leave** button (**Close room** for the host).
 - **Window size** (Settings → Display) is the game window's size when it isn't fullscreen. **Automatic**, the default, fits it to your screen: a 16:9 window about 85% of the primary monitor, in its middle. 960x540 to 2560x1440 are fixed sizes; one that doesn't fit your screen becomes the automatic one. How sharp the game looks is the internal resolution, not the window size: a small window with a high internal resolution looks very sharp.
 - **Controls:** chooses the controller, writes its GameCube profile (see [Controls](#controls)) and shows a tester that lights up whatever is pressed.
@@ -601,7 +608,7 @@ Netplay lets up to four players race together while up to four more watch. On th
 > [!WARNING]
 > Anyone who sees an invite code can join the room, and an IP address identifies your connection. Don't show either one on stream or post them publicly.
 
-Every player needs the same SR-Source release, the same game files and the same [mods](#mods-and-netplay) on. Everyone plays with the host's CPU core and the host's 16:9 or 4:3 choice; JIT64 is recommended, especially when players are on different systems.
+Every player needs the same SR-Source release, the same game files and the same [mods](#mods-and-netplay) on. Everyone plays with the host's 16:9 or 4:3 choice and the host's CPU core, which from the launcher is always JIT64.
 
 **Spectators and turns:** a room holds up to eight people. The four seats race; whoever joins when they are all taken watches, listed under the seats with an eye. Spectators see the race on their own screen as it is played (with no controller), and they don't need to be ready for the host to start. In a player's row, **Watch** sends them to the spectators and **Race** brings a spectator to a free seat: each player can do it for themselves, the host for anyone. Between races, the host's **Next turn** seats those who have waited longest and sends those who have raced longest to watch, to make room. Spectators' messages carry the eye in the chat, and the host can tick **Spectators chat among themselves** so that the players in a seat don't see them. During a race nobody sees the chat, because the lobby is closed while the game runs. A spectator who leaves the race from the in-game menu goes back to the lobby without stopping it for the others, and the host can start the next one when they are back.
 
@@ -948,6 +955,9 @@ None of them exactly. It isn't a mod: it doesn't change the games, and mods are 
 
 ### Is there a downloadable release?
 Yes. From 0.1.0 on, the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page has a Linux build and an experimental Windows build (see [Downloading a Release](#-downloading-a-release)), and the launcher's **Check for updates** points to the newest one. You can also build SR-Source from source as described above.
+
+### Can I install SR-Source with RecompLauncher?
+Yes, from 0.4.1 on. [RecompLauncher](https://recomplauncher.com) downloads SR-Source's releases from this repository and starts the launcher, thanks to the `recomplauncher.json` inside each download. You still need your own copy of each game: choose it in SR-Source's **Game Files** page and press **Extract Game**, as with a normal download. Your settings and saves stay in the SR-Source user directory either way.
 
 ### Does the project run at 60 FPS?
 The game successfully ran from start to finish at 60 FPS during developer testing. This is an observed result from a specific test configuration, not a guarantee for every system.

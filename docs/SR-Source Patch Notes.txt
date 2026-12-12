@@ -1,4 +1,12 @@
 [en]
+# 0.4.1
+A simpler Settings page, the creator's name in the credits, and SR-Source ready for RecompLauncher.
+
+- Settings no longer has CPU core: the launcher plays with JIT64, which runs both games well. StaticRecomp is paused until after 1.0.0; if you had chosen it, you now play with JIT64 (building SR-Source from source, MODERNGEKKO_STATICRECOMP=1 still tries it)
+- Credits: SR-Source is created by KnivesDevilish
+- Each download now has a recomplauncher.json, so RecompLauncher knows how to start SR-Source. You still set your games up in Game Files, as always
+- The Linux download is now named SR-Source-0.4.1-linux-x64.tar.gz (it said x86_64)
+
 # 0.4.0
 Netplay rooms for eight with spectators, a livelier lobby, and mods that draw their own HUD and screen effects.
 
@@ -148,6 +156,14 @@ First public build of SR-ZGS: Sonic Riders: Zero Gravity as a static recompilati
 - Builds for Linux and, still experimental, for Windows
 
 [es]
+# 0.4.1
+Ajustes más sencillos, el nombre del creador en los créditos y SR-Source listo para RecompLauncher.
+
+- Ajustes ya no tiene Núcleo de CPU: el launcher juega con JIT64, que mueve bien los dos juegos. StaticRecomp está en pausa hasta después de la 1.0.0; si lo tenías elegido, ahora juegas con JIT64 (compilando SR-Source desde el código, MODERNGEKKO_STATICRECOMP=1 sigue probándolo)
+- Créditos: SR-Source lo crea KnivesDevilish
+- Cada descarga trae ahora un recomplauncher.json, para que RecompLauncher sepa cómo abrir SR-Source. Los juegos se siguen preparando en Archivos del juego, como siempre
+- La descarga de Linux ahora se llama SR-Source-0.4.1-linux-x64.tar.gz (antes decía x86_64)
+
 # 0.4.0
 Salas de Netplay para ocho con espectadores, un lobby con más vida y mods que dibujan su propio HUD y efectos de pantalla.
 
@@ -297,6 +313,14 @@ Primera versión pública de SR-ZGS: Sonic Riders: Zero Gravity como recompilaci
 - Builds para Linux y, todavía experimental, para Windows
 
 [ja]
+# 0.4.1
+設定がシンプルになり、クレジットに作者の名前が入り、RecompLauncherに対応しました。
+
+- 設定から「CPUコア」がなくなりました。ランチャーはJIT64で動きます。JIT64なら2つのゲームともフルスピードで動きます。StaticRecompは1.0.0のあとまで開発を止めています。StaticRecompを選んでいた場合も、これからはJIT64で動きます（ソースからビルドした場合は、MODERNGEKKO_STATICRECOMP=1で試せます）
+- クレジット：SR-Sourceの作者はKnivesDevilishです
+- ダウンロードにrecomplauncher.jsonが入り、RecompLauncherがSR-Sourceを起動できるようになりました。ゲームの準備は、これまでどおり「ゲームファイル」で行います
+- Linux版のファイル名がSR-Source-0.4.1-linux-x64.tar.gzになりました（前はx86_64）
+
 # 0.4.0
 ネットプレイのルームに8人まで入れるようになり、ロビーも新しくなりました。MODは自分でHUDと画面エフェクトを描けます。
 

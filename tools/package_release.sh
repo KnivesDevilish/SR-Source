@@ -31,7 +31,13 @@ VERSION="$(awk '/^project\(SR_SOURCE/ {found=1} found && $1 == "VERSION" {print 
 EXE=""
 case "$(uname -s)" in
   Linux)
+    # Named as RecompLauncher (and most download pages) name it: x64 and
+    # arm64, not uname's x86_64 and aarch64.
     ARCH="$(uname -m)"
+    case "$ARCH" in
+      x86_64|amd64) ARCH="x64" ;;
+      aarch64|arm64) ARCH="arm64" ;;
+    esac
     PLATFORM="linux-$ARCH"
     ;;
   MINGW*|MSYS*|CYGWIN*)
@@ -115,6 +121,9 @@ fi
 
 cp "$ROOT/LICENSE" "$STAGE/LICENSE.txt"
 cp "$ROOT/docs/SR-Source Patch Notes.txt" "$STAGE/PATCH-NOTES.txt"
+# RecompLauncher reads it from the top of the archive, beside the programs, to
+# know what to start (https://recomplauncher.com/sdk).
+cp "$ROOT/tools/recomplauncher.json" "$STAGE/recomplauncher.json"
 
 if [[ -n "$EXE" ]]; then
   START='Double-click SR-Source.exe.'

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Sonic Riders: Source",
+  "repo": "KnivesDevilish/SR-Source",
+  "start": {
+    "program": ["SR-Source.exe", "SR-Source"]
+  }
+}
