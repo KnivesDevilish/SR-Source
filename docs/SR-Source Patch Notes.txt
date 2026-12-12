@@ -1,4 +1,19 @@
 [en]
+# 0.4.0
+Netplay rooms for eight with spectators, a livelier lobby, and mods that draw their own HUD and screen effects.
+
+- Netplay rooms hold up to eight people: the four seats race and everyone else watches. Spectators show under the seats with an eye, see the race on their own screen as it is played, and don't need to get ready
+- WATCH and RACE move a player between a seat and the spectators, and the host's NEXT TURN lets those who waited longest race. With "Spectators chat among themselves", the racers don't see what the spectators write
+- Avatars: pick one in the lobby (THIS COMPUTER, CHANGE). It shows beside your name and your chat messages. SR-Source draws them itself, with no pictures from the games
+- Stickers in the chat: the heart beside SEND, or F1 to F8
+- Lobby sounds when someone joins, leaves or gets ready, and when a chat message arrives
+- A race countdown on every screen at once: the lobby darkens, three start lights turn on, 3, 2, 1, GO!
+- With Start in fullscreen, the loading screen and the Netplay lobby fill the screen too, and the lobby has LEAVE (CLOSE ROOM for the host). The game opens behind the loading screen, so it no longer looks like two windows
+- Netplay with mods: a mod's charge meter and its sounds follow your own rider (before, everyone saw and heard the first player's), and spectators see none
+- Mods can draw much more over the game with their hud.ini: a flame meter that grows and burns hotter at each level, or one made of the mod's own animated pictures, with a bar, the level and MAX under it; bars that show how full something is, such as an air gauge, with levels, a warning and a LEVEL UP banner; more than one meter; the picture darkening or tinted at its edges, with speed streaks; and a post-processing shader of the mod's that follows its code (while no visual effect is chosen in Settings). The README's Mods section says how
+- Mods & expansions no longer says EXPANSIONS · PLANNED: mods are already here, and new characters are on the way
+- KnivesDevilish's pack is now Sonic Riders: Heartburst Collection 1.2, and it uses all of this: an air gauge like the first Sonic Riders', a nitro on Square/X, the gear change on the D-pad and more. On the mods page: https://knivesdevilish.github.io/SR-Source-Mods/
+
 # 0.3.0
 A new arcade launcher: a title screen, new music and sounds, every page redone, and the whole controller to remap.
 
@@ -133,6 +148,21 @@ First public build of SR-ZGS: Sonic Riders: Zero Gravity as a static recompilati
 - Builds for Linux and, still experimental, for Windows
 
 [es]
+# 0.4.0
+Salas de Netplay para ocho con espectadores, un lobby con más vida y mods que dibujan su propio HUD y efectos de pantalla.
+
+- En una sala de Netplay caben hasta ocho personas: los cuatro puestos corren y los demás miran. Los espectadores salen debajo de los puestos con un ojo, ven la carrera en su pantalla mientras se juega y no tienen que marcar que están listos
+- MIRAR y CORRER pasan a alguien de un puesto a los espectadores y al revés, y SIGUIENTE TURNO, del anfitrión, hace correr a los que más llevan esperando. Con «Los espectadores chatean entre ellos», los que corren no ven lo que escriben los espectadores
+- Avatares: elige uno en el lobby (ESTE EQUIPO, CAMBIAR). Sale junto a tu nombre y a tus mensajes del chat. Los dibuja el propio SR-Source, sin imágenes de los juegos
+- Stickers en el chat: el corazón junto a ENVIAR, o de F1 a F8
+- Sonidos en el lobby cuando alguien entra, sale o marca que está listo, y cuando llega un mensaje al chat
+- Cuenta atrás de carrera en todas las pantallas a la vez: el lobby se oscurece, se encienden tres luces de salida, 3, 2, 1, ¡GO!
+- Con «Iniciar en pantalla completa», la pantalla de carga y el lobby de Netplay también ocupan toda la pantalla, y el lobby tiene SALIR (CERRAR SALA para el anfitrión). El juego se abre detrás de la pantalla de carga, así que ya no parecen dos ventanas
+- Netplay con mods: el medidor de carga de un mod y sus sonidos siguen a tu propio corredor (antes todos veían y oían los del primer jugador), y los espectadores no ven ninguno
+- Los mods pueden dibujar mucho más sobre el juego con su hud.ini: un medidor de llama que crece y se calienta en cada nivel, o uno con los dibujos animados del propio mod, con una barra, el nivel y MAX debajo; barras que dicen cómo de lleno está algo, como una barra de aire, con niveles, un aviso y un letrero al subir de nivel; más de un medidor; la imagen que se oscurece o se tiñe por los bordes, con rayas de velocidad; y un shader de posprocesado del mod que sigue a su código (mientras no elijas un efecto visual en Ajustes). El apartado Mods del README explica cómo
+- Mods y expansiones ya no dice EXPANSIONES · PLANEADO: los mods ya están aquí, y los personajes nuevos vienen en camino
+- El pack de KnivesDevilish ahora es Sonic Riders: Heartburst Collection 1.2, y usa todo esto: una barra de aire como la del primer Sonic Riders, un nitro en Cuadrado/X, el gear change con la cruceta y más. En la página de mods: https://knivesdevilish.github.io/SR-Source-Mods/
+
 # 0.3.0
 Un launcher arcade nuevo: pantalla de título, música y sonidos nuevos, todas las páginas rehechas y todo el mando para cambiar.
 
@@ -267,6 +297,21 @@ Primera versión pública de SR-ZGS: Sonic Riders: Zero Gravity como recompilaci
 - Builds para Linux y, todavía experimental, para Windows
 
 [ja]
+# 0.4.0
+ネットプレイのルームに8人まで入れるようになり、ロビーも新しくなりました。MODは自分でHUDと画面エフェクトを描けます。
+
+- ネットプレイのルームに8人まで入れます。4人が走り、ほかの人は見ます。見る人は走る人の下に目のマークつきで表示され、レースを自分の画面で見られます。準備OKを押す必要はありません
+- 「見る」と「走る」で、走る人と見る人を入れ替えられます。ホストの「交代」で、いちばん長く待った人が走れます。「見る人のチャットは見る人だけ」をオンにすると、走る人には見る人のメッセージが表示されません
+- アバター：ロビーで選べます（このPC、変更）。名前とチャットのメッセージの横に表示されます。アバターはSR-Sourceが自分で描いていて、ゲームの画像は使っていません
+- チャットにステッカー：「発言」の横のボタン、またはF1〜F8
+- ロビーのサウンド：だれかが入ったとき、出たとき、準備OKにしたとき、チャットにメッセージが入ったとき
+- レースのカウントダウンが、すべての画面で同時に始まります。ロビーが暗くなり、スタートのライトが3つつき、3、2、1、GO!
+- 「フルスクリーンで起動」がオンのときは、読み込み画面とネットプレイのロビーもフルスクリーンで表示され、ロビーに「退出」（ホストは「ルームを閉じる」）があります。ゲームは読み込み画面が消える前に開くので、ウィンドウが2つあるようには見えません
+- MODとネットプレイ：MODのチャージメーターとサウンドは、自分のライダーに合わせて動きます（前は全員に1人目のものが出ていました）。見る人にはメーターは表示されません
+- MODのhud.iniで、ゲームの上にもっとたくさん描けるようになりました：LEVELごとに大きく明るくなるフレイムのメーター、MODのアニメーション画像のメーター（下にバー、LEVEL、MAX）、エアゲージのように量を表すバー（LEVEL、WARNING、LEVEL UPの表示つき）、2つ以上のメーター、スピードの線つきで画面のまわりを暗くしたり色をつけたりするエフェクト、そしてMODのコードに合わせて動くポストプロセスのシェーダー（設定で映像エフェクトを選んでいないとき）。作り方はREADMEにあります
+- 「MODと拡張」に「拡張コンテンツ · 予定」が表示されなくなりました。MODはもう使えて、新しいキャラクターも準備中です
+- KnivesDevilishのパックは「Sonic Riders: Heartburst Collection」1.2になり、これらを全部使っています：初代Sonic Ridersのようなエアゲージ、□/Xのニトロ、十字キーのGear Changeなど。MODのページ：https://knivesdevilish.github.io/SR-Source-Mods/
+
 # 0.3.0
 アーケード風の新しいランチャー：タイトル画面、新しい音楽とサウンド、すべてのページの作り直し、そしてコントローラーのすべての入力の変更。
 

@@ -8,7 +8,7 @@
 
 <p align="center">
   <b>One source. Two riding experiences.</b><br>
-  Static recompilation of <i>Sonic Riders</i> (GameCube) and <i>Sonic Riders: Zero Gravity</i> (Wii). Formerly SR-ZGS.
+  <i>Sonic Riders</i> (GameCube) and <i>Sonic Riders: Zero Gravity</i> (Wii) on PC, from your own copy: one launcher, online play and mods. Formerly SR-ZGS.
 </p>
 
 <p align="center">
@@ -28,25 +28,25 @@
     <img src="https://img.shields.io/badge/Chassis-ModernGekko-purple" alt="Chassis">
   </a>
   <a href="#">
-    <img src="https://img.shields.io/badge/Status-Experimental-B00020" alt="Experimental">
+    <img src="https://img.shields.io/badge/Status-Active%20development-B00020" alt="Active development">
   </a>
   <a href="#">
-    <img src="https://img.shields.io/badge/Type-Static%20Recompilation-blueviolet" alt="Static Recompilation">
+    <img src="https://img.shields.io/badge/Static%20Recompilation-Experimental-blueviolet" alt="Static Recompilation: experimental">
   </a>
   <a href="https://github.com/KnivesDevilish/SR-Source/stargazers">
   <img src="https://img.shields.io/github/stars/KnivesDevilish/SR-Source?style=flat&logo=github&color=yellow" alt="GitHub Stars">
   </a>
 </p>
 
-A modern static recompilation project for **Sonic Riders** (Nintendo GameCube) and **Sonic Riders: Zero Gravity** (Nintendo Wii), both played from one launcher, **Riders Terminal**, with the long-term goal of delivering a high-performance native PC experience on Linux and Windows, with Android support as a future target.
+**Sonic Riders** (Nintendo GameCube) and **Sonic Riders: Zero Gravity** (Nintendo Wii) on Linux and Windows, both played from one launcher, **Riders Terminal**, with your own copy of each game. SR-Source extracts your copy, sets it up and starts it, with no emulator to install or configure, and adds what the games never had: online play with a lobby and spectators, mods, an in-game menu, visual effects and every button to remap.
 
-The project uses **DolRecomp** to generate native code from the original PowerPC game executable and a modified fork of **ModernGekko**, a Dolphin-derived runtime, to provide the execution environment and GameCube and Wii hardware services. The fork also contains the SR-Source launcher and its Netplay lobby. Both games run the same way, through the same runtime, launcher and settings; Zero Gravity's code was recompiled first, and Sonic Riders' is next (see [Performance Notes](#performance-notes)).
+Both games run on a modified fork of **ModernGekko**, a runtime derived from Dolphin, which provides graphics, audio, input and the GameCube and Wii hardware; the downloads run the games' code on its JIT64 dynamic recompiler. The fork also contains the SR-Source launcher and its Netplay lobby. **DolRecomp** turns the games' PowerPC code into native code ahead of time (static recompilation): that path already runs both games, but it is experimental and slower, and it moves forward slowly, as the project's long-term work (see [Performance Notes](#performance-notes)).
+
+So SR-Source is neither a mod of the games nor an emulator to set up yourself: it is a PC package made for these two games, built on Dolphin's technology, with its own launcher, online play and mod support.
 
 Until 0.1.4 the project was **SR-ZGS** (Sonic Riders: Zero Gravity Source) and played Zero Gravity alone. From 0.2.0 it is **Sonic Riders: Source**: see [Updating from SR-ZGS](#updating-from-sr-zgs-01x).
 
-SR-Source aims to provide a clean, modular architecture that separates recompiled game logic, modding facilities, and hardware-agnostic platform interfaces, progressively reducing its reliance on existing emulation technology.
-
-**Current Status:** SR-Source is an experimental hybrid static recompilation project. It still relies on ModernGekko for graphics, audio, input and system-level functionality. A fully independent native runtime is a long-term development goal.
+**Current Status:** both games are playable, alone or online, and SR-Source keeps getting updates: fixes from players' reports, Netplay, the launcher and mods. The next big goal is **1.0.0**, where mods can add new characters, stages and story campaigns (see [Road to 1.0.0](#road-to-100)). SR-Source still relies on ModernGekko for graphics, audio, input and system-level functionality; a fully independent native runtime is a long-term goal.
 
 Requires your own legally obtained copy of each game you want to play.
 
@@ -54,7 +54,7 @@ Requires your own legally obtained copy of each game you want to play.
 
 ## Project Status
 
-**Current stage: Experimental — Phase 1**
+**Current version: 0.4.0.** Next big goal: **1.0.0**.
 
 - [x] DolRecomp code generation for the Wii executable.
 - [x] Integration of the generated game module with ModernGekko.
@@ -75,11 +75,29 @@ Requires your own legally obtained copy of each game you want to play.
 - [x] 0.2.3: mods, on the launcher's **Mods & expansions** page: files that replace or add the games' own (also inside Zero Gravity's `.cvm` archives), texture packs, data patches, and mods' own sounds and on-screen charge meters. And on Windows, user folders with accents or letters from other languages work.
 - [x] 0.2.5: mods' texture packs load before the game starts, so their textures show from the first frame; the loading screen no longer stays over other windows; and new players start with the lightest settings (the games' own internal resolution, no visual effect), so SR-Source runs well on any PC the first time. The first mod pack, [SR: ZGS Overdrive](https://knivesdevilish.github.io/SR-Source-Mods/), is on the new mods page.
 - [x] Recompiled code for Sonic Riders (GameCube), as Zero Gravity has. Most of its game code lives in `_Main.rel`, which StaticRecomp doesn't recompile yet: that part runs on the dynamic recompiler.
+- [x] 0.3.0: an arcade launcher with a title screen and new music, every button of the controller to remap, a new in-game menu, an FPS counter, animated 4:3 borders and a new Netplay lobby.
+- [x] 0.4.0: Netplay rooms of eight, with spectators and turns, avatars, chat stickers, lobby sounds and a race countdown; the loading screen and the lobby in fullscreen; and mods that draw their own HUD (flame and picture meters, bars such as an air gauge, edge tints) and a post-processing shader.
+
+### Road to 1.0.0
+
+1.0.0 is the version where SR-Source can grow the games themselves, with mods:
+
+- [ ] New character slots: characters added next to the original cast, not in place of one.
+- [ ] New stages (tracks).
+- [ ] New story campaigns.
+- [ ] Multiplayer with each player on their own full screen, instead of a split screen.
+- [ ] A trick system for Zero Gravity: air tricks with ranks, like the first Sonic Riders'.
+
+Until then, SR-Source keeps getting updates between the big steps: fixes from players' reports, Netplay and launcher improvements, and the mods that lead there (a character in another's place comes before new slots).
+
+### Long term
+
+Static recompilation and a runtime of SR-Source's own are slow, careful work. They may not change for a long time, and meanwhile the downloads keep running on JIT64:
+
 - [ ] Improve and optimize StaticRecomp execution performance.
 - [ ] Independent runtime implementation.
 - [ ] Independent graphics and audio systems.
 - [ ] Broader hardware and operating system testing.
-- [ ] Native modding support.
 
 ### Performance Notes
 
@@ -161,17 +179,11 @@ The project does not yet provide its own independent renderer, audio backend or 
 
 ## 📝 Key Goals & Features
 
-The long-term objective is to make SR-Source progressively more independent from its current runtime.
+- **Now:** a comfortable way to play both games on PC, online with friends, with mods and with the controls you like, with updates that start from players' reports.
+- **1.0.0:** growing the games with mods: new character slots, stages and story campaigns, multiplayer on individual screens and a trick system (see [Road to 1.0.0](#road-to-100)).
+- **Long term:** making SR-Source progressively more independent from its current runtime: a faster static recompilation, its own graphics and audio, and replacing the runtime's Wii services one by one, with a clean, modular architecture that keeps the recompiled game code, the modding facilities and the platform apart.
 
-Potential development areas include:
-
-- Investigating and progressively replacing runtime-dependent Wii services.
-- Developing independent graphics and audio implementations.
-- Improving compatibility across different PC hardware.
-- Expanding configuration and customization options.
-- Exploring native modding capabilities.
-
-These are development goals, not features currently promised or available.
+These are goals, not promises: each version's patch notes say what is actually in it.
 
 ---
 
@@ -505,13 +517,12 @@ Build scripts, dependencies, and runtime behavior may change as the project evol
 The launcher, **Riders Terminal**, is the program players open to play SR-Source. It is part of the ModernGekko fork and is built as `build/chassis/SR-Source`. Its window is 1280x720, or as big as fits a smaller screen (larger on a screen with a display scale above 100%), and most pages show their panels in two columns so they fit without scrolling.
 
 - **PLAY:** shows whether each game is ready (**GAME READY** or **NOT INSTALLED**) and starts it, alone or through Netplay. **LAUNCH** opens the [game selection screen](#game-selection-screen). The banner at the top moves: the checkered flag waves, Sonic floats, the layers lean with the mouse, and the Sonic Riders and Zero Gravity logos take turns every 10 seconds (its layers and their `layout.txt` are in `docs/banner/`). Summary cards show the time played, the controller (with a drawing of an Xbox, PlayStation or Nintendo controller, any other gamepad, or the keyboard), the display settings and how many mods are on, and the **PATCH NOTES** panel shows what changed in this version.
-- **Settings:** CPU core, graphics backend (Vulkan or OpenGL; on Windows also Direct3D 11 and 12, and the launcher suggests another one if the chosen backend can't start), internal resolution, screenshot resolution, visual effect, game volume, aspect ratio (see [Aspect ratio](#aspect-ratio)), window size, fullscreen, VSync and the FPS counter. Changes are saved right away and apply the next time you press **PLAY**; the visual effect, the internal resolution and the game volume can also be changed while playing, in the [in-game menu](#in-game-menu). The first time, SR-Source starts with its lightest settings, so it runs well on any PC: the games' own internal resolution (640x528) and no visual effect. A higher internal resolution or an effect looks better and asks more of the graphics card; raise them while the game keeps 60 FPS, which the FPS counter shows.
+- **Settings:** CPU core, graphics backend (Vulkan or OpenGL; on Windows also Direct3D 11 and 12, and the launcher suggests another one if the chosen backend can't start), internal resolution, screenshot resolution, visual effect, game volume, aspect ratio (see [Aspect ratio](#aspect-ratio)), window size, fullscreen and the FPS counter. Changes are saved right away and apply the next time you press **PLAY**; the visual effect, the internal resolution and the game volume can also be changed while playing, in the [in-game menu](#in-game-menu). The first time, SR-Source starts with its lightest settings, so it runs well on any PC: the games' own internal resolution (640x528) and no visual effect. A higher internal resolution or an effect looks better and asks more of the graphics card; raise them while the game keeps 60 FPS, which the FPS counter shows.
 - **Start in fullscreen** (Settings → Display): the game fills the screen, and so do the loading screen before it and the Netplay lobby, which then has a **Leave** button (**Close room** for the host).
-- **VSync** (Settings → Display, off by default): the picture waits for your screen's refresh, so no line cuts across it (tearing), and the controls answer a little later. The game runs at 60 FPS either way: it is made for 60, so going over would make it run faster, not smoother, and going under would slow it down. To stream at 24 or 30 FPS, set that in your streaming program (in OBS, Settings → Video → Common FPS values); the game keeps its speed.
 - **Window size** (Settings → Display) is the game window's size when it isn't fullscreen. **Automatic**, the default, fits it to your screen: a 16:9 window about 85% of the primary monitor, in its middle. 960x540 to 2560x1440 are fixed sizes; one that doesn't fit your screen becomes the automatic one. How sharp the game looks is the internal resolution, not the window size: a small window with a high internal resolution looks very sharp.
 - **Controls:** chooses the controller, writes its GameCube profile (see [Controls](#controls)) and shows a tester that lights up whatever is pressed.
 - **Game Files:** extracts your own copy of each game and installs the complete saves (see [Extracting with the Launcher](#extracting-with-the-launcher)).
-- **Mods & expansions:** lists each game's mods (texture packs and data patches included), with a box to turn each one on or off, the code mod packages (`.mgm`), and any folder that can't be used, with the reason. It shows the folder mods go in (`Mods` in the SR-Source user directory), with buttons to open it and to refresh the list, and presents the planned custom expansions (see [Future Ecosystem & Expansion Plans](#-future-ecosystem--expansion-plans)). See [Mods](#-mods) for how to install and make mods. SR-Source doesn't come with any mods.
+- **Mods & expansions:** lists each game's mods (texture packs and data patches included), with a box to turn each one on or off, the code mod packages (`.mgm`), and any folder that can't be used, with the reason. It shows the folder mods go in (`Mods` in the SR-Source user directory), with buttons to open it and to refresh the list. See [Mods](#-mods) for how to install and make mods. SR-Source doesn't come with any mods.
 - **Credits:** the people and projects SR-Source is built on, their licenses, and the version check.
 
 **With a gamepad.** The launcher works with a gamepad as well as with the mouse and keyboard: the D-pad or the left stick moves, **A** chooses and **B** goes back to the sidebar; **LB** and **RB** change the page, the right stick scrolls, and **right** goes from the sidebar into the page. While a gamepad is in use, the bottom right corner shows its buttons as the controller prints them (Xbox, PlayStation or Nintendo). With the keyboard, the arrow keys move, **Enter** (or Space) chooses, **Escape** goes back, **Q** and **E** change the page, and the corner shows those keys instead. The bottom left corner draws what the game reads: the controller, or the keyboard when no gamepad is connected. Choosing **Controls** in the sidebar starts testing the controller, so its buttons only light up the drawing: hold **B** (or press Escape) to stop testing and move through the page. **LB** and **RB** pass through **Controls** without testing; press the top face button there (**Y**, the triangle on PlayStation) or **Test buttons** to start the test. The Netplay lobby works with a gamepad too.
@@ -775,7 +786,7 @@ The mod's code (its data patches) writes those words; SR-Source reads them and p
 
 ### Charge meter
 
-The same way, a `hud.ini` draws a meter over the game: an arc that fills while the mod's code charges something, with a colour and a number for each level; it flashes at each new level and bursts when the charge is let go.
+The same way, a `hud.ini` draws a meter over the game: an arc that fills while the mod's code charges something, with a colour and a number for each level, a flame that grows from a spark and gets hotter at each level (`style = flame`), or the mod's own pictures (`style = sprite`: a PNG sheet with a set of frames for each level, which grows with the charge); it flashes at each new level and bursts when the charge is let go. In Netplay, each player sees only their own meter and hears only their own sounds.
 
 ```ini
 heartbeat = 0x80B7FB00   # as in sounds.ini
@@ -792,9 +803,98 @@ size = 0.10              # its radius, as a fraction of the picture's height
 color = #19E6FF          # one per level
 color = #FF2BD6
 color = #FFE23B
+style = arc              # or flame, or sprite
+```
+
+With `style = sprite`, the meter is a picture of the mod's: `sprite = flame.png` (in the mod's folder) is a sheet of cells of one size, with `stages` sets of `frames` cells in `columns` columns, one after another; each set is played over and over at `fps` frames a second, the first while it charges and then one for each level. Then `x` and `y` are the middle of a cell at full size and `size` its height, both as fractions of the picture.
+
+```ini
+style = sprite
+sprite = flame.png
+frames = 18
+columns = 9
+stages = 4
+fps = 12
+bar = yes                # under it: a bar per level, the level's number and MAX
+number_color = #FFFFFF   # optional: the number's colour (without it, the level's)
+max_color = #FF2B2B      # optional: MAX's colour (without it, the last level's)
+vignette = 0.45          # optional, any style: the picture darkens at its edges while charging
+```
+
+A section whose name starts with `bar` adds a bar that shows how full something is, such as an air gauge: it fills from the left, turns towards its low colour as it empties, flashes when it goes up and blinks while empty. Its keys are its own:
+
+```ini
+[bar aire]
+heartbeat = 0x80B8B55C   # a row of four words, as the meter's
+value = 0x80B8B56C       # a row of four floats: how full
+max = 0x80B8B5AC         # one float: the value when it is full
+empty = 0x80B8B58C       # optional, a row of four words: not 0 = empty (it blinks)
+x = 0.50                 # its centre, as fractions of the picture
+y = 0.92
+width = 0.30             # its length (of the picture's width) and height (of its height)
+height = 0.035
+color = #2EE6FF
+low_color = #FFB31A      # below low (a fraction), it turns towards this colour
+low = 0.25
+empty_color = #FF2B2B
+label = AIR              # optional, up to 6 letters
+vertical = yes           # optional: upright, filling from the bottom (width: how thick; height: how long)
+```
+
+When how much fits changes (levels, say), `max_row = ` (a row of four floats, one per port) and `full = ` (one float, the most it can be) take the place of `max`: the bar is as long as its maximum out of `full`, and grows when it goes up. `level = ` (a row of four words) shows the level beside the bar's foot, on its right (after its end when it lies), after `level_text` (`Lvl` if not said; up to 6 letters, small ones drawn small); when it goes up, a halo of light runs up the bar from its foot and opens out at its end. With `level_up_text` a banner also sweeps across the picture from left to right: a slanted plate wipes in, the text shoots in after it with afterimages, lands with a flash and a shine, and leaves the same way (`level_up_text_es` and the rest by the launcher's language, as the warning's; up to 16 letters, spaces and `!`; `level_up_x` and `level_up_y` place its centre, 0.5 and 0.3 if not said, and `level_up_size` sets how tall its letters are, of the picture's height: 0.02 to 0.2, 0.06 if not said).
+
+A warning can blink beside it while it is critical, below `warning` (a fraction, 0.2 if not said) or empty, in the launcher's language: `warning_text_es` in Spanish, `warning_text_ja` in Japanese, `warning_text` otherwise (up to 10 letters from A to Z; without any, no warning):
+
+```ini
+warning = 0.2
+warning_text = WARNING
+warning_text_es = PELIGRO
+level_up_text = LEVEL UP!
+level_up_text_es = SUBES DE NIVEL!
 ```
 
 The full format, with the events that make it burst, is in ModernGekko's `src/runtime/mod_hud_core.hpp`.
+
+
+More meters: a section whose name is `meter` and something more adds one, with the same keys as the meter outside the sections (a section named just `[meter]` is still that one). Any meter can be `style = bar`: only the bar (a segment per level, filling while it charges, and MAX at the last), its centre at `x` and `y` and its length `size` of the picture's height; `number = no` leaves out the level's number beside it:
+
+```ini
+[meter charge]
+heartbeat = 0x80930000   # your mod's own rows, as the meter's
+value = 0x80930010       # 0 = not charging
+step = 0x80930020
+style = bar
+number = no
+x = 0.5
+y = 0.80
+size = 0.26
+color = #FFE23B
+max_color = #FF2B2B
+```
+
+A section whose name starts with `vignette` tints the picture towards its edges as much as a row of floats from 0 to 1 says (a nitro, say), with speed streaks rushing out from around the middle; it follows the value smoothly and fades out when the heartbeat stops:
+
+```ini
+[vignette nitro]
+heartbeat = 0x80B8B55C   # a row of four words, as the meter's
+value = 0x80A62530       # a row of four floats, 0 to 1
+port = 0
+strength = 0.45          # how strong at 1 (0 to 1)
+color = #002244          # optional: its colour (black if not said)
+lines = 0.6              # optional: how many streaks at 1 (0: none)
+lines_color = #FFFFFF
+```
+
+A section whose name starts with `screen` changes the whole picture with a post-processing shader of the mod's: a `.glsl` file in its folder, in Dolphin's format, whose option (`option`, `AMOUNT` if not said) gets a row of floats from 0 to 1, followed smoothly; the shader decides what it does with it (shaking the picture, colour fringes, a speed blur...). SR-Source copies it to its Shaders folder and uses it only when the launcher has no post-processing filter chosen (there can only be one), and only the first such section of all the mods:
+
+```ini
+[screen nitro]
+heartbeat = 0x80B8B55C
+value = 0x80A62530       # a row of four floats, 0 to 1
+port = 0
+shader = nitro.glsl      # in the mod's folder
+option = AMOUNT
+```
 
 ### Mods and Netplay
 
@@ -814,7 +914,7 @@ One of the long-term ambitions of **Sonic Riders: Source** is to establish a mod
 
 The project aims to eventually support original story campaigns, additional characters, custom tracks, cutscenes and other fan-created content without requiring modifications to the original game assets.
 
-The first step is in place: mods that replace or add the games' files when they start, without touching your copy (see [Mods](#-mods)). Story campaigns, characters and tracks need more than that, and are still planned.
+The first step is in place and already in use: mods that replace or add the games' files when they start and change values in them, without touching your copy (see [Mods](#-mods)), so they can change how the games play, their HUD and how the characters look. New character slots, tracks and story campaigns need more than that: they are the goal of 1.0.0 (see [Road to 1.0.0](#road-to-100)), built step by step.
 
 Potential projects and concepts include:
 
@@ -828,7 +928,7 @@ Potential projects and concepts include:
   <img src="docs/SR-Source Mods.png" alt="SR-Source x Custom Story" width="520">
 </p>
 
-<sub>This is a planned expansion concept and part of the project's long-term vision. Its implementation depends on future development of the required modding and expansion systems.</sub>
+<sub>This is an expansion concept and part of the project's long-term vision, built step by step on top of the modding systems above.</sub>
 
 ---
 
@@ -850,10 +950,13 @@ Whether you're interested in contributing code, testing the project or sharing t
 Constructive feedback is always welcome. <3
 
 ### Does SR-Source currently support mods?
-Yes: mods that replace or add the games' files, texture packs that change how they look, and data patches that change values such as an Extreme Gear's stats, without touching your copy. Put them in the `Mods` folder of the SR-Source user directory and turn them on in the launcher's **Mods & expansions** page (see [Mods](#-mods), which also says how to make one). In Zero Gravity, almost every file is inside one of three `.cvm` archives, and a mod can change files inside them too. ModernGekko can also load experimental code mod packages (`.mgm`). Bigger content, such as story campaigns, is still a future goal.
+Yes: mods that replace or add the games' files, texture packs that change how they look, data patches that change values such as an Extreme Gear's stats, and their own sounds and HUD (meters, bars and screen effects), without touching your copy. Put them in the `Mods` folder of the SR-Source user directory and turn them on in the launcher's **Mods & expansions** page (see [Mods](#-mods), which also says how to make one). In Zero Gravity, almost every file is inside one of three `.cvm` archives, and a mod can change files inside them too. ModernGekko can also load experimental code mod packages (`.mgm`). New characters, stages and story campaigns are the goal of 1.0.0.
 
 ### Does SR-Source require Dolphin?
-SR-Source currently uses a modified fork of **ModernGekko**, a Dolphin-derived runtime, to provide graphics, audio, input and Wii system services. You don't need to install Dolphin separately: the runtime is built from the `external/ModernGekko/` submodule. A more independent runtime is a long-term development goal.
+You don't install or set up Dolphin. SR-Source runs both games on a modified fork of **ModernGekko**, a runtime derived from Dolphin that is built into SR-Source (from the `external/ModernGekko/` submodule) and provides graphics, audio, input and the GameCube and Wii services; the downloads run the games' code on its JIT64 recompiler. The static recompilation path is experimental, and a more independent runtime is a long-term goal.
+
+### Is SR-Source an emulator, a mod or a port?
+None of them exactly. It isn't a mod: it doesn't change the games, and mods are something you add on top if you want. It isn't an emulator you set up yourself: it is made for these two games, extracts and starts your copy from its own launcher, and adds online play with a lobby, an in-game menu and mod support. And it isn't a native port yet: the games run on a runtime derived from Dolphin, and the static recompilation that could lead there is still experimental. The simplest way to put it: a PC package for both Sonic Riders games, built on Dolphin's technology.
 
 ### Is there a downloadable release?
 Yes. From 0.1.0 on, the [Releases](https://github.com/KnivesDevilish/SR-Source/releases) page has a Linux build and an experimental Windows build (see [Downloading a Release](#-downloading-a-release)), and the launcher's **Check for updates** points to the newest one. You can also build SR-Source from source as described above.
@@ -889,7 +992,7 @@ It is the same project: SR-ZGS (Sonic Riders: Zero Gravity Source) became Sonic 
 Android is a long-term target for the project. However, there is currently no supported Android build or verified mobile compatibility.
 
 ### Will custom story campaigns and fan content be supported?
-Custom story campaigns, additional characters, tracks and other fan-created content are possibilities for future development. These features are not currently implemented.
+That is the goal of 1.0.0: new character slots, stages and story campaigns, added by mods (see [Road to 1.0.0](#road-to-100)). Today, mods can already replace the games' files, change how they play and draw their own HUD; the systems for new content aren't in a release yet.
 
 ### Are additional languages or voice localizations planned?
 The launcher, its Netplay lobby and the patch notes are available in English, Spanish and Japanese. The game's own text and voices are those of your copy of the game. Additional text and audio localization options for the game may be explored in the future. No additional fan-dub integration is currently included in the working build.
